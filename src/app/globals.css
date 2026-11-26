@@ -1,0 +1,26 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{background:#090909;scroll-behavior:smooth}
+body{background:#090909;color:#E7E5DF;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-line{display:block;transform:translateY(110%)}
+.stripes{background:repeating-linear-gradient(135deg,#1c1c1c 0 14px,#171717 14px 28px)}
+:focus-visible{outline:2px solid #FF4B24;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.stroke-text{color:transparent;-webkit-text-stroke:2px #E7E5DF}
+.scanlines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px)}
+.cut{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.hazard{background:repeating-linear-gradient(-45deg,#FF4B24 0 18px,#090909 18px 36px);background-size:51px 100%;animation:tape 1.2s linear infinite}
+.marquee{display:flex;overflow:hidden;user-select:none}
+.marquee-g{display:flex;flex-shrink:0;min-width:100%;justify-content:space-around;animation:marquee 30s linear infinite}
+.marquee-g.rev{animation-direction:reverse}
+.glitch{animation:glitch 6s steps(1) infinite}
+.hover-glitch:hover{animation:glitchh .35s steps(2) 1}
+.flicker{animation:flicker 4.5s linear infinite}
+@keyframes tape{to{background-position:51px 0}}
+@keyframes marquee{to{transform:translateX(-100%)}}
+@keyframes glitch{0%,91%,100%{text-shadow:none;transform:none}92%{text-shadow:4px 0 #FF4B24,-4px 0 #4de1ff;transform:translateX(-3px)}94%{text-shadow:-4px 0 #FF4B24,4px 0 #4de1ff;transform:translateX(3px) skewX(-5deg)}96%{text-shadow:2px 0 #FF4B24;transform:none}}
+@keyframes glitchh{0%{text-shadow:none}30%{text-shadow:3px 0 #FF4B24,-3px 0 #4de1ff;transform:translateX(-2px)}60%{text-shadow:-3px 0 #FF4B24,3px 0 #4de1ff;transform:translateX(2px)}100%{text-shadow:none;transform:none}}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.3}21%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
